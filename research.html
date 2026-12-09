@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Research — Carla Ferreira</title>
+  <title>Research, Software, and Projects — Carla Ferreira</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -56,7 +56,8 @@
           <a href="publications.html#BalegasDFRP18">VLDB 2018</a> ·
           <a href="publications.html#PorreFPB21">OOPSLA 2021</a> ·
           <a href="publications.html#Borrego25">ECOOP 2025</a>.
-          Tools: <a href="#software">VeriFx, ECROs, No-Op</a>.</span>
+          Tools: <a href="#software">VeriFx, ECROs, No-Op</a>.
+          <a href="publications.html?topic=rep">All papers on this topic →</a></span>
       </li>
       <li><strong>Verification of concurrent and distributed systems</strong> — proof tools,
         model checking, runtime monitoring, and automated testing that help programmers
@@ -67,7 +68,8 @@
           <a href="publications.html#DiasFFLSSV17">ICST 2017</a> ·
           <a href="publications.html#PedroSSLSF24">STTT 2024</a> ·
           <a href="publications.html#Ribeiro26">ICST 2026</a>.
-          Tools: <a href="#software">VeriFx, CISE3, JepREST</a>.</span>
+          Tools: <a href="#software">VeriFx, CISE3, JepREST</a>.
+          <a href="publications.html?topic=ver">All papers on this topic →</a></span>
       </li>
       <li><strong>Formal models of concurrency</strong> — process calculi and semantics for
         reasoning about distributed computations, from compensating long-running transactions
@@ -77,7 +79,8 @@
           <a href="publications.html#Butler04">COORD 2004</a> ·
           <a href="publications.html#Bruni05">CONCUR 2005</a> ·
           <a href="publications.html#Lanese10">ESOP 2010</a> ·
-          <a href="publications.html#Mikytiv26">ICST 2026</a>.</span>
+          <a href="publications.html#Mikytiv26">ICST 2026</a>.
+          <a href="publications.html?topic=con">All papers on this topic →</a></span>
       </li>
       <li><strong>Language-based techniques for low-code software development</strong> —
         type-safe templates, program synthesis, and testing for low-code platforms.
@@ -85,11 +88,55 @@
           <a href="publications.html#LourencoFS21">MoDELS 2021</a> ·
           <a href="publications.html#LourencoFSP23">SoSyM 2023</a> ·
           <a href="publications.html#SecoACT022">Onward! 2022</a> ·
-          <a href="publications.html#JacintoLF20">LowCode 2020</a>.</span>
+          <a href="publications.html#JacintoLF20">LowCode 2020</a>.
+          <a href="publications.html?topic=low">All papers on this topic →</a></span>
       </li>
     </ul>
 
-    <h2>Current projects</h2>
+    <h2 id="software">Software and artifacts</h2>
+    <p class="note">Open tools from my group and collaborators. Each links to the paper to cite.</p>
+    <ul class="card-grid">
+      <li class="card">
+        <a class="card-title" href="https://github.com/verifx-prover/verifx">VeriFx</a>
+        <span class="card-sub">A language for replicated data types with automated proofs of
+          convergence. Verified types transpile to Scala and JavaScript.</span>
+        <span class="tag"><a href="publications.html#Porre0B23">Cite: ECOOP 2023</a> ·
+          <a href="https://doi.org/10.4230/DARTS.9.2.19">Artifact</a></span>
+      </li>
+      <li class="card">
+        <a class="card-title" href="https://doi.org/10.5281/zenodo.5510036">ECROs</a>
+        <span class="card-sub">Explicitly Consistent Replicated Objects: derive a correct
+          replicated type from sequential Scala code plus a distributed specification.</span>
+        <span class="tag"><a href="publications.html#PorreFPB21">Cite: OOPSLA 2021</a></span>
+      </li>
+      <li class="card">
+        <a class="card-title" href="https://doi.org/10.4230/DARTS.11.2.1">No-Op</a>
+        <span class="card-sub">Framework that guarantees convergence and application invariants
+          without coordination, mechanised in VeriFx with CRDT and auction case studies.</span>
+        <span class="tag"><a href="publications.html#Borrego25">Cite: ECOOP 2025</a></span>
+      </li>
+      <li class="card">
+        <a class="card-title" href="https://arxiv.org/abs/2010.06622">CISE3</a>
+        <span class="card-sub">Why3-based analysis that finds which operations of a replicated
+          application need synchronisation to preserve invariants.</span>
+        <span class="tag"><a href="publications.html#Meirim20">Cite: CISE3 (2020)</a> ·
+          <a href="publications.html#NajafzadehGYFS16">CISE (2016)</a></span>
+      </li>
+      <li class="card">
+        <a class="card-title" href="https://github.com/AntidoteDB/antidote_aql">Antidote SQL</a>
+        <span class="card-sub">SQL interface for the AntidoteDB CRDT store, with relaxed or strict
+          semantics chosen per table and constraint.</span>
+        <span class="tag"><a href="publications.html#Lopes19">Cite: Antidote SQL (2019)</a></span>
+      </li>
+      <li class="card">
+        <a class="card-title" href="https://arxiv.org/abs/2303.14104">JepREST</a>
+        <span class="card-sub">Jepsen-based linearizability testing for applications with a REST
+          interface, generated from the service specification.</span>
+        <span class="tag"><a href="publications.html#Simoes23">Cite: JepREST (2023)</a></span>
+      </li>
+    </ul>
+
+    <h2 id="projects">Current projects</h2>
     <ul class="card-grid">
       <li class="card card-featured">
         <a href="https://www.project-tardis.eu">
@@ -99,6 +146,99 @@
           correct and efficient development of applications for swarms and decentralized
           systems (Horizon Europe grant 101093006).</span>
         <span class="tag">EU Horizon Europe · Coordinator · 2023–2026</span>
+      </li>
+    </ul>
+
+    <h2 id="talks">Invited talks</h2>
+    <ul class="clean">
+      <li><a href="http://www.discotec.org/2023/ice.html">ICE 2023</a> — Techniques for safe
+        and highly available cloud applications</li>
+      <li><a href="https://novasys.di.fct.unl.pt/conferences/papoc19/">PaPoC 2019</a> —
+        Techniques for safe and highly available cloud applications
+      </li>
+      <li><a href="http://www.iarcs.org.in/atva2017/">ATVA 2017</a> — Symposium on Automated
+        Technology for Verification and Analysis</li>
+    </ul>
+
+    <h2 id="service">Scientific service</h2>
+    <h3>Chairing and organisation</h3>
+    <ul class="clean">
+      <li><a href="https://papoc-workshop.github.io/2027/">PaPoC 2027</a> — Workshop on
+        Principles and Practice of Consistency for Distributed Data, co-located with EuroSys 2027
+        <span class="note">(Program Committee Co-chair)</span>
+      </li>
+      <li><a href="https://soft.vub.ac.be/dare23/">DARE 2023</a>,
+        <a href="https://dare-summer.github.io/">DARE 2024</a>,
+        <a href="https://dare-lisbon.github.io/">DARE 2025</a>,
+        <a href="https://dare-milan.github.io/">DARE 2026</a> —
+        Summer School on Distributed and Replicated Environments
+        <span class="note">(Organising Committee)</span>
+      </li>
+      <li><a href="https://www.discotec.org/2025/forte.html">FORTE 2025</a> — Conference on
+        Formal Techniques for Distributed Objects, Components, and Systems
+        <span class="note">(Program Committee Co-chair)</span>
+      </li>
+      <li><a href="https://www.inforum.org.pt/">INForum 2024</a> — Simpósio de Informática
+        <span class="note">(General Co-chair)</span>
+      </li>
+      <li><a href="https://sefm-conference.github.io/2023/">SEFM 2023</a> — Conference on
+        Software Engineering and Formal Methods
+        <span class="note">(Program Committee Co-chair)</span>
+      </li>
+      <li><a href="https://www.inforum.org.pt/">INForum 2020</a> — Simpósio de Informática
+        <span class="note">(Chair SOFT-PT Track)</span>
+      </li>
+      <li><a href="https://www.dagstuhl.de/seminars/seminar-calendar/seminar-details/19442">Dagstuhl
+          Seminar 19442</a> — Programming Languages for Distributed Systems and Distributed
+        Data Management <span class="note">(Co-organizer)</span></li>
+    </ul>
+    <h3>Program committees</h3>
+    <ul class="clean">
+      <li><a href="https://etaps.org/2027/esop/">ESOP 2027</a> — European Symposium on
+        Programming <span class="note">(Program Committee)</span></li>
+      <li><a href="https://conf.researchr.org/home/Formalise-2027">FormaliSE 2027</a> —
+        International Conference on Formal Methods in Software Engineering <span class="note">(Program Committee)</span>
+      </li>
+      <li><a href="https://conf.researchr.org/home/fm-2026">FM 2026</a> — Symposium on
+        Formal Methods <span class="note">(Program Committee)</span></li>
+      <li><a href="https://2025.ecoop.org/">ECOOP 2025</a> — European Conference on
+        Object-Oriented Programming <span class="note">(Program Committee)</span></li>
+      <li><a href="https://papoc-workshop.github.io/2025/">PaPoC 2025</a>,
+        <a href="https://papoc-workshop.github.io/2023/">PaPoC 2023</a>,
+        <a href="https://papoc-workshop.github.io/2020/">PaPoC 2020</a>,
+        <a href="https://novasys.di.fct.unl.pt/conferences/papoc19/">PaPoC 2019</a> —
+        Principles and Practice of Consistency for Distributed Data
+        <span class="note">(Program Committee)</span>
+      </li>
+      <li><a href="https://2024.ecoop.org/">ECOOP 2024</a> — European Conference on
+        Object-Oriented Programming <span class="note">(Program Committee)</span></li>
+      <li><a href="http://www.discotec.org/2024/forte.html">FORTE 2024</a> — Conference on
+        Formal Techniques for Distributed Objects, Components, and Systems
+        <span class="note">(Program Committee)</span>
+      </li>
+      <li><a href="http://www.discotec.org/2024/ice.html">ICE 2024</a> — Interaction and
+        Concurrency Experience Workshop <span class="note">(Program Committee)</span></li>
+      <li><a href="https://popl24.sigplan.org/">POPL 2024</a> — Symposium on Principles of
+        Programming Languages <span class="note">(Program Committee)</span></li>
+      <li><a href="https://etaps.org/2020/tacas">TACAS 2021</a> — Tools and Algorithms for
+        the Construction and Analysis of Systems <span class="note">(Program Committee)</span></li>
+      <li><a href="http://formalmethods2019.inesctec.pt/">FM 2019</a> — Symposium on Formal
+        Methods <span class="note">(Program Committee)</span></li>
+      <li><a href="https://reversible-computation.github.io/">RC 2019</a>,
+        <a href="http://www.reversible-computation.org/2018/">RC 2018</a> — Conference on
+        Reversible Computation <span class="note">(Program Committee)</span>
+      </li>
+      <li><a href="http://2017.discotec.org/calls/forte-2017.html">FORTE 2017</a> —
+        Conference on Formal Techniques for Distributed Objects, Components, and Systems
+        <span class="note">(Program Committee)</span>
+      </li>
+      <li><a href="http://coalg.org/mfps-calco2017/">MFPS 2017</a> — Conference on the
+        Mathematical Foundations of Programming Semantics
+        <span class="note">(Program Committee)</span>
+      </li>
+      <li><a href="http://2017.ecoop.org/track/pmldc-2017-papers">PMLDC 2017</a>,
+        <a href="http://2016.ecoop.org/track/PMLDC-2016">PMLDC 2016</a> — Programming Models
+        and Languages for Distributed Computing <span class="note">(Program Committee)</span>
       </li>
     </ul>
 
@@ -165,135 +305,6 @@
         <span class="card-title">HICBE</span>
         <span class="card-sub">High-Integrity Component-Based Engineering for Enterprise Systems</span>
         <span class="tag">IBM Hursley UK · 2000–2003</span>
-      </li>
-    </ul>
-
-    <h2 id="software">Software and artifacts</h2>
-    <p class="note">Open tools from my group and collaborators. Each links to the paper to cite.</p>
-    <ul class="card-grid">
-      <li class="card">
-        <a class="card-title" href="https://github.com/verifx-prover/verifx">VeriFx</a>
-        <span class="card-sub">A language for replicated data types with automated proofs of
-          convergence. Verified types transpile to Scala and JavaScript.</span>
-        <span class="tag"><a href="publications.html#Porre0B23">Cite: ECOOP 2023</a> ·
-          <a href="https://doi.org/10.4230/DARTS.9.2.19">Artifact</a></span>
-      </li>
-      <li class="card">
-        <a class="card-title" href="https://doi.org/10.5281/zenodo.5510036">ECROs</a>
-        <span class="card-sub">Explicitly Consistent Replicated Objects: derive a correct
-          replicated type from sequential Scala code plus a distributed specification.</span>
-        <span class="tag"><a href="publications.html#PorreFPB21">Cite: OOPSLA 2021</a></span>
-      </li>
-      <li class="card">
-        <a class="card-title" href="https://doi.org/10.4230/DARTS.11.2.1">No-Op</a>
-        <span class="card-sub">Framework that guarantees convergence and application invariants
-          without coordination, mechanised in VeriFx with CRDT and auction case studies.</span>
-        <span class="tag"><a href="publications.html#Borrego25">Cite: ECOOP 2025</a></span>
-      </li>
-      <li class="card">
-        <a class="card-title" href="https://arxiv.org/abs/2010.06622">CISE3</a>
-        <span class="card-sub">Why3-based analysis that finds which operations of a replicated
-          application need synchronisation to preserve invariants.</span>
-        <span class="tag"><a href="publications.html#Meirim20">Cite: CISE3 (2020)</a> ·
-          <a href="publications.html#NajafzadehGYFS16">CISE (2016)</a></span>
-      </li>
-      <li class="card">
-        <a class="card-title" href="https://github.com/AntidoteDB/antidote_aql">Antidote SQL</a>
-        <span class="card-sub">SQL interface for the AntidoteDB CRDT store, with relaxed or strict
-          semantics chosen per table and constraint.</span>
-        <span class="tag"><a href="publications.html#Lopes19">Cite: Antidote SQL (2019)</a></span>
-      </li>
-      <li class="card">
-        <a class="card-title" href="https://arxiv.org/abs/2303.14104">JepREST</a>
-        <span class="card-sub">Jepsen-based linearizability testing for applications with a REST
-          interface, generated from the service specification.</span>
-        <span class="tag"><a href="publications.html#Simoes23">Cite: JepREST (2023)</a></span>
-      </li>
-    </ul>
-
-    <h2>Scientific service</h2>
-    <ul class="clean">
-      <li><a href="https://papoc-workshop.github.io/2027/">PaPoC 2027</a> — Workshop on
-        Principles and Practice of Consistency for Distributed Data, co-located with EuroSys 2027
-        <span class="note">(Program Committee Co-chair)</span>
-      </li>
-      <li><a href="https://etaps.org/2027/esop/">ESOP 2027</a> — European Symposium on
-        Programming <span class="note">(Program Committee)</span></li>
-      <li><a href="https://conf.researchr.org/home/Formalise-2027">FormaliSE 2027</a> —
-        International Conference on Formal Methods in Software Engineering <span class="note">(Program Committee)</span>
-      </li>
-      <li><a href="https://conf.researchr.org/home/fm-2026">FM 2026</a> — Symposium on
-        Formal Methods <span class="note">(Program Committee)</span></li>
-      <li><a href="https://soft.vub.ac.be/dare23/">DARE 2023</a>,
-        <a href="https://dare-summer.github.io/">DARE 2024</a>,
-        <a href="https://dare-lisbon.github.io/">DARE 2025</a>,
-        <a href="https://dare-milan.github.io/">DARE 2026</a> —
-        Summer School on Distributed and Replicated Environments
-        <span class="note">(Organising Committee)</span>
-      </li>
-      <li><a href="https://www.discotec.org/2025/forte.html">FORTE 2025</a> — Conference on
-        Formal Techniques for Distributed Objects, Components, and Systems
-        <span class="note">(Program Committee Co-chair)</span>
-      </li>
-      <li><a href="https://2025.ecoop.org/">ECOOP 2025</a> — European Conference on
-        Object-Oriented Programming <span class="note">(Program Committee)</span></li>
-      <li><a href="https://papoc-workshop.github.io/2025/">PaPoC 2025</a>,
-        <a href="https://papoc-workshop.github.io/2023/">PaPoC 2023</a>,
-        <a href="https://papoc-workshop.github.io/2020/">PaPoC 2020</a>,
-        <a href="https://novasys.di.fct.unl.pt/conferences/papoc19/">PaPoC 2019</a> —
-        Principles and Practice of Consistency for Distributed Data
-        <span class="note">(Program Committee)</span>
-      </li>
-      <li><a href="https://2024.ecoop.org/">ECOOP 2024</a> — European Conference on
-        Object-Oriented Programming <span class="note">(Program Committee)</span></li>
-      <li><a href="http://www.discotec.org/2024/forte.html">FORTE 2024</a> — Conference on
-        Formal Techniques for Distributed Objects, Components, and Systems
-        <span class="note">(Program Committee)</span>
-      </li>
-      <li><a href="http://www.discotec.org/2024/ice.html">ICE 2024</a> — Interaction and
-        Concurrency Experience Workshop <span class="note">(Program Committee)</span></li>
-      <li><a href="https://popl24.sigplan.org/">POPL 2024</a> — Symposium on Principles of
-        Programming Languages <span class="note">(Program Committee)</span></li>
-      <li><a href="https://www.inforum.org.pt/">INForum 2024</a> — Simpósio de Informática
-        <span class="note">(General Co-chair)</span>
-      </li>
-      <li><a href="http://www.discotec.org/2023/ice.html">ICE 2023</a> — Techniques for safe
-        and highly available cloud applications <span class="note">(Invited Talk)</span></li>
-      <li><a href="https://sefm-conference.github.io/2023/">SEFM 2023</a> — Conference on
-        Software Engineering and Formal Methods
-        <span class="note">(Program Committee Co-chair)</span>
-      </li>
-      <li><a href="https://etaps.org/2020/tacas">TACAS 2021</a> — Tools and Algorithms for
-        the Construction and Analysis of Systems <span class="note">(Program Committee)</span></li>
-      <li><a href="https://www.inforum.org.pt/">INForum 2020</a> — Simpósio de Informática
-        <span class="note">(Chair SOFT-PT Track)</span>
-      </li>
-      <li><a href="https://www.dagstuhl.de/seminars/seminar-calendar/seminar-details/19442">Dagstuhl
-          Seminar 19442</a> — Programming Languages for Distributed Systems and Distributed
-        Data Management <span class="note">(Co-organizer)</span></li>
-      <li><a href="http://formalmethods2019.inesctec.pt/">FM 2019</a> — Symposium on Formal
-        Methods <span class="note">(Program Committee)</span></li>
-      <li><a href="https://novasys.di.fct.unl.pt/conferences/papoc19/">PaPoC 2019</a> —
-        Techniques for safe and highly available cloud applications
-        <span class="note">(Invited Talk)</span>
-      </li>
-      <li><a href="https://reversible-computation.github.io/">RC 2019</a>,
-        <a href="http://www.reversible-computation.org/2018/">RC 2018</a> — Conference on
-        Reversible Computation <span class="note">(Program Committee)</span>
-      </li>
-      <li><a href="http://www.iarcs.org.in/atva2017/">ATVA 2017</a> — Symposium on Automated
-        Technology for Verification and Analysis <span class="note">(Invited Talk)</span></li>
-      <li><a href="http://2017.discotec.org/calls/forte-2017.html">FORTE 2017</a> —
-        Conference on Formal Techniques for Distributed Objects, Components, and Systems
-        <span class="note">(Program Committee)</span>
-      </li>
-      <li><a href="http://coalg.org/mfps-calco2017/">MFPS 2017</a> — Conference on the
-        Mathematical Foundations of Programming Semantics
-        <span class="note">(Program Committee)</span>
-      </li>
-      <li><a href="http://2017.ecoop.org/track/pmldc-2017-papers">PMLDC 2017</a>,
-        <a href="http://2016.ecoop.org/track/PMLDC-2016">PMLDC 2016</a> — Programming Models
-        and Languages for Distributed Computing <span class="note">(Program Committee)</span>
       </li>
     </ul>
   </main>
