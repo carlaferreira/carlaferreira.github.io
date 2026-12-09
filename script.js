@@ -59,6 +59,81 @@ document.querySelectorAll("main > *").forEach((el) => {
   observer.observe(el);
 });
 
+// Publications: topic filter and structured data -----------------------------
+// Entries carry data-topics; the filter hides the rest and any year left empty.
+// `publications.html?topic=rep` opens with a topic already selected.
+
+(() => {
+  const bar = document.getElementById("filters");
+  if (!bar) return;
+  const lists = [...document.querySelectorAll("ul.pubs")];
+  const items = lists.flatMap((ul) => [...ul.children]);
+  const buttons = [...bar.querySelectorAll("button")];
+  const count = document.getElementById("filters-count");
+
+  function apply(topic) {
+    let shown = 0;
+    for (const li of items) {
+      const match = !topic || (li.dataset.topics || "").split(" ").includes(topic);
+      li.hidden = !match;
+      if (match) shown++;
+    }
+    for (const ul of lists) {
+      const empty = [...ul.children].every((li) => li.hidden);
+      ul.hidden = empty;
+      const heading = ul.previousElementSibling;
+      if (heading && heading.tagName === "H2") heading.hidden = empty;
+    }
+    for (const b of buttons) b.setAttribute("aria-pressed", String(b.dataset.topic === topic));
+    count.textContent = `${shown} ${shown === 1 ? "publication" : "publications"}`;
+  }
+
+  for (const b of buttons) {
+    b.addEventListener("click", () => {
+      const topic = b.dataset.topic;
+      const url = new URL(location.href);
+      if (topic) url.searchParams.set("topic", topic);
+      else url.searchParams.delete("topic");
+      url.hash = "";
+      history.replaceState(null, "", url);
+      apply(topic);
+    });
+  }
+
+  const requested = new URLSearchParams(location.search).get("topic") || "";
+  const known = buttons.some((b) => b.dataset.topic === requested);
+  bar.hidden = false;
+  apply(known ? requested : "");
+  if (known && requested) bar.scrollIntoView({ block: "start" });
+
+  // Describe each paper to search engines (schema.org ScholarlyArticle).
+  const papers = items.map((li) => {
+    const title = li.querySelector(".title");
+    const venue = li.querySelector(".venue");
+    const link = li.querySelector(".pub-links a:not([href^='bibtex'])");
+    const heading = li.parentElement.previousElementSibling?.textContent || "";
+    const year = (heading.match(/\b(19|20)\d{2}\b/) || venue?.textContent.match(/\b(19|20)\d{2}\b/) || [])[0];
+    const authors = (li.firstChild?.textContent || "")
+      .replace(/\s+/g, " ")
+      .replace(/\.\s*$/, "")
+      .split(/,\s*(?:and\s+)?|\s+and\s+/)
+      .map((n) => n.trim())
+      .filter(Boolean);
+    return {
+      "@type": "ScholarlyArticle",
+      headline: title?.textContent.replace(/\s+/g, " ").replace(/\.$/, "").trim(),
+      author: authors.map((name) => ({ "@type": "Person", name })),
+      ...(year && { datePublished: year }),
+      ...(venue && { isPartOf: venue.textContent.replace(/\s+/g, " ").trim() }),
+      url: link ? link.href : `${location.origin}${location.pathname}#${li.id}`,
+    };
+  });
+  const ld = document.createElement("script");
+  ld.type = "application/ld+json";
+  ld.textContent = JSON.stringify({ "@context": "https://schema.org", "@graph": papers });
+  document.head.append(ld);
+})();
+
 // Network background -------------------------------------------------------
 // Drifting nodes with links between close pairs — a small nod to
 // distributed systems. Skipped when the user prefers reduced motion.

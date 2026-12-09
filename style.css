@@ -60,6 +60,8 @@
 
 * { box-sizing: border-box; }
 
+[hidden] { display: none !important; }
+
 html { scroll-behavior: smooth; }
 
 body {
@@ -513,4 +515,65 @@ ul.news li {
   text-transform: uppercase;
   color: var(--accent);
   white-space: nowrap;
+}
+
+/* ---------- section sub-headings ---------- */
+
+h3 {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin: 1.6rem 0 0.8rem;
+}
+
+/* ---------- publication highlights and topic filter ---------- */
+
+ul.highlights li { grid-template-columns: 7rem 1fr; }
+ul.highlights a { color: var(--text); font-weight: 600; }
+ul.highlights a:hover { color: var(--accent); }
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 2.6rem;
+  padding: 0.8rem 1rem;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+.filters-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-right: 0.3rem;
+}
+.filters button {
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.3rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+.filters button:hover { border-color: var(--grad-a); }
+.filters button[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+}
+.filters button:focus-visible { border-radius: 999px; }
+.filters-count { margin-left: auto; font-size: 0.85rem; color: var(--text-muted); }
+
+@media (max-width: 640px) {
+  ul.news li, ul.highlights li { grid-template-columns: 1fr; gap: 0.1rem; }
 }
