@@ -1,3 +1,45 @@
+// Theme toggle -------------------------------------------------------------
+// Follows the system colour scheme until the visitor picks one; the choice is
+// stored and applied early by the inline snippet in each page's <head>.
+
+(() => {
+  const root = document.documentElement;
+  const system = window.matchMedia("(prefers-color-scheme: dark)");
+  const SUN =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+  const MOON =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
+
+  const isDark = () =>
+    root.dataset.theme ? root.dataset.theme === "dark" : system.matches;
+
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "theme-toggle";
+
+  function render() {
+    const dark = isDark();
+    button.innerHTML = dark ? SUN : MOON;
+    button.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+    button.title = button.getAttribute("aria-label");
+  }
+
+  button.addEventListener("click", () => {
+    const next = isDark() ? "light" : "dark";
+    root.dataset.theme = next;
+    try {
+      localStorage.setItem("theme", next);
+    } catch (e) {
+      /* storage unavailable: the choice lasts for this page only */
+    }
+    render();
+  });
+
+  system.addEventListener("change", render);
+  render();
+  document.querySelector(".header-inner")?.append(button);
+})();
+
 // Scroll reveal ------------------------------------------------------------
 
 const observer = new IntersectionObserver(

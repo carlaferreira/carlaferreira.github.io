@@ -14,7 +14,48 @@
   --header-bg: rgba(251, 247, 249, 0.8);
   --net-color: 190, 90, 150;
   --shadow: 0 18px 40px -22px rgba(30, 41, 59, 0.25);
+  --glow: rgba(219, 39, 119, 0.45);
   color-scheme: light;
+}
+
+/* Dark theme: follows the system unless the visitor picked one (data-theme). */
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --grad-a: #f472b6;
+    --grad-b: #f9a8d4;
+    --grad-c: #e879f9;
+    --bg: #161116;
+    --bg-panel: #1f181e;
+    --bg-panel-hover: #261d24;
+    --text: #f3eaef;
+    --text-muted: #b5a3ae;
+    --accent: #f58cc1;
+    --border: #382a33;
+    --header-bg: rgba(22, 17, 22, 0.8);
+    --net-color: 244, 114, 182;
+    --shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.7);
+    --glow: rgba(244, 114, 182, 0.35);
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --grad-a: #f472b6;
+  --grad-b: #f9a8d4;
+  --grad-c: #e879f9;
+  --bg: #161116;
+  --bg-panel: #1f181e;
+  --bg-panel-hover: #261d24;
+  --text: #f3eaef;
+  --text-muted: #b5a3ae;
+  --accent: #f58cc1;
+  --border: #382a33;
+  --header-bg: rgba(22, 17, 22, 0.8);
+  --net-color: 244, 114, 182;
+  --shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.7);
+  --glow: rgba(244, 114, 182, 0.35);
+  color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
@@ -102,6 +143,25 @@ nav a.current::after {
   border-radius: 2px;
   background: var(--gradient);
 }
+
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--bg-panel);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+.theme-toggle:hover { color: var(--text); border-color: var(--grad-a); transform: rotate(15deg); }
+.theme-toggle svg { width: 1.05rem; height: 1.05rem; display: block; }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.theme-toggle:focus-visible, .links-row a:focus-visible { border-radius: 999px; }
 
 /* ---------- layout ---------- */
 
@@ -200,7 +260,7 @@ h2::after {
   text-decoration: none;
   transform: translateY(-2px);
   border-color: var(--grad-a);
-  box-shadow: 0 6px 18px -8px rgba(219, 39, 119, 0.45);
+  box-shadow: 0 6px 18px -8px var(--glow);
 }
 
 .bio {
@@ -293,7 +353,7 @@ ul.pubs > li:target {
   border-color: var(--grad-a);
   box-shadow: var(--shadow);
 }
-ul.pubs > li { scroll-margin-top: 5rem; }
+ul.pubs > li, h2[id] { scroll-margin-top: 5rem; }
 
 .year-chip {
   display: inline-block;
