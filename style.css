@@ -410,6 +410,7 @@ ul.clean > li {
 ul.clean > li:hover { transform: translateX(4px); border-color: var(--grad-a); }
 
 .note { color: var(--text-muted); font-size: 0.9rem; }
+.note.lead { color: var(--accent); font-weight: 600; }
 
 /* ---------- contact ---------- */
 
